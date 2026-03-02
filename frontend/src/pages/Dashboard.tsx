@@ -76,7 +76,7 @@ export default function Dashboard() {
         { label: 'Total Assets', value: summary?.total_assets ?? 0, icon: BarChart3, color: '#7c3aed', onClick: () => nav('/assets'), hint: 'View all' },
         { label: 'Critical', value: summary?.critical_assets ?? 0, icon: AlertTriangle, color: '#ef4444', onClick: () => setFilterCritical(v => !v), hint: filterCritical ? 'Show all' : 'Filter', active: filterCritical },
         { label: 'Avg Risk', value: summary?.avg_risk?.toFixed(1) ?? '—', icon: Activity, color: '#f59e0b', onClick: () => setShowAnalytics(true), hint: 'Analytics' },
-        { label: 'Highest Risk', value: summary?.highest_risk_asset?.name ?? '—', icon: Shield, color: '#ef4444', onClick: () => { if (summary?.highest_risk_asset) nav(`/ assets / ${summary.highest_risk_asset.id} `); }, hint: 'Details', small: true },
+        { label: 'Highest Risk', value: summary?.highest_risk_asset?.name ?? '—', icon: Shield, color: '#ef4444', onClick: () => { if (summary?.highest_risk_asset) nav(`/assets/${summary.highest_risk_asset.id}`); }, hint: 'Details', small: true },
     ];
 
     return (
@@ -143,7 +143,7 @@ export default function Dashboard() {
                                             <td><span className="mono" style={{ fontWeight: 600, color: getStatusInfo(a.risk_score).color }}>{a.risk_score.toFixed(0)}</span></td>
                                             <td><RiskBadge score={a.risk_score} /></td>
                                             <td>
-                                                <button className="btn btn-ghost btn-sm" onClick={() => nav(`/ assets / ${a.id} `)}>
+                                                <button className="btn btn-ghost btn-sm" onClick={() => nav(`/assets/${a.id}`)}>
                                                     <Eye size={12} /> View
                                                 </button>
                                             </td>

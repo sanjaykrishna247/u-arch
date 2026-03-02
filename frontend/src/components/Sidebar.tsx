@@ -89,7 +89,7 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
                 }}
             >
                 <img
-                    src="/uarch-logo.png"
+                    src={`${import.meta.env.BASE_URL}uarch-logo.png`}
                     alt="UArch"
                     style={{
                         width: 38, height: 38, borderRadius: 8,
